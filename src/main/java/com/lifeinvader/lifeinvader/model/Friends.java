@@ -22,4 +22,30 @@ public class Friends {
     @ManyToOne
     @JoinColumn(name = "friend_of_id")
     Profile friend_of;
+
+    public long getId() {
+        return id;
+    }
+
+    public void setId(long id) {
+        this.id = id;
+    }
+
+    public Profile getFriend() {
+        return friend;
+    }
+
+    public void setFriend(Profile friend) {
+        this.friend = friend;
+    }
+
+    public Profile getFriend_of() {
+        return friend_of;
+    }
+
+    public void setFriend_of(Profile friend_of) {
+        this.friend_of = friend_of;
+    }
+
+    
 }
