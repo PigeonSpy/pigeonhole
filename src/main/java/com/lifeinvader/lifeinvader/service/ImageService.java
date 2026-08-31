@@ -4,6 +4,13 @@ import com.lifeinvader.lifeinvader.model.Image;
 
 public interface ImageService {
     /**
+     * Add an image given the image content
+     * @param image
+     * @return the added image
+     */
+    Image addImage(Image image);
+    
+    /**
      * Get an image by the supplied id
      * @param id the image id
      */
