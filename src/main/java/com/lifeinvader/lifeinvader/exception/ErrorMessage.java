@@ -22,8 +22,22 @@ public enum ErrorMessage {
     PROFILE_DOES_NOT_EXIST("Requested profile with ID: %d does not exist!"),
     CANNOT_SAVE_PROFILE("Requested profile with ID: %d failed to save properly."),
     CANNOT_DELETE_PROFILE("Requested profile with ID: %d could not be deleted properly."),
-    CANNOT_UPDATE_PROFILE("Requested profile with ID: %d could not be updated properly.");
+    CANNOT_UPDATE_PROFILE("Requested profile with ID: %d could not be updated properly."),
 
+    // Message error messaging
+    MESSAGE_DOES_NOT_EXIST("Requested message with ID: %d does not exist!"),
+    CANNOT_SAVE_MESSAGE("Requested message with ID: %d failed to save properly."),
+    CANNOT_DELETE_MESSAGE("Requested message with ID: %d could not be deleted properly."),
+    CANNOT_UPDATE_MESSAGE("Requested message with ID: %d could not be updated properly."),
+    INAPPROPRIATE_MESSAGE("The post contains inappropriate content and could not be uploaded!"),
+
+    // Stalking error messaging
+    CANNOT_STALK_YOURSELF("You cannot stalk yourself!"),
+    CANNOT_UNSTALK_WHEN_NOT_STALKING("You cannot unstalk the profile with id: %d because you are not stalking them."),
+    CANNOT_STALK("Failed to stalk profile with id: %d"),
+    COULD_NOT_FETCH_STALKERS("Failed to retrieve stalking profiles for profile with id: %d"),
+    COULD_NOT_FETCH_STALKING("Failed to retrieve profiles currently stalked by profile with id: %d");
+    
     private final String messageTemplate;
 
     ErrorMessage(String messageTemplate){
