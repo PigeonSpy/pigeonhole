@@ -13,9 +13,12 @@ import java.nio.file.Path;
 import java.util.Optional;
 
 import org.apache.tika.Tika;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import com.lifeinvader.lifeinvader.exception.ErrorMessage;
 
+@Service
 public class ImageServiceImpl implements ImageService {
     private ImageRepository imageRepository;
     
@@ -38,6 +41,7 @@ public class ImageServiceImpl implements ImageService {
      * {@inheritDoc}
      */
     @Override
+    @Transactional
     public Image addImage(Image image){
         byte[] imageBytes = image.getContent();
         
@@ -68,6 +72,8 @@ public class ImageServiceImpl implements ImageService {
      * Remove an image by its id
      * {@inheritDoc}
      */
+    @Override
+    @Transactional
     public void removeImageById(Long id){
         Optional<Image> image = imageRepository.findById(id);
 
@@ -82,6 +88,8 @@ public class ImageServiceImpl implements ImageService {
      * Update the content of an image
      * {@inheritDoc}
      */
+    @Override
+    @Transactional
     public Image updateImage(Long id, Image newImg){
         Optional<Image> image = imageRepository.findById(id);
 
