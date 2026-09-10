@@ -63,7 +63,7 @@ public class StalkingServiceImpl implements StalkingService {
             throw new RuntimeException(ErrorMessage.PROFILE_DOES_NOT_EXIST.format(subject.getMemberId()));
         }
 
-        return stalkingRepository.findStalkersByStalkee(subject);
+        return stalkingRepository.findStalkersByStalkee(subject.getMemberId());
     }
 
     /**
@@ -77,7 +77,7 @@ public class StalkingServiceImpl implements StalkingService {
             throw new RuntimeException(ErrorMessage.PROFILE_DOES_NOT_EXIST.format(subject.getMemberId()));
         }
 
-        return stalkingRepository.findStalkeesByStalker(subject);
+        return stalkingRepository.findStalkeesByStalker(subject.getMemberId());
     }
 
     /**
@@ -98,7 +98,7 @@ public class StalkingServiceImpl implements StalkingService {
             throw new RuntimeException(ErrorMessage.PROFILE_DOES_NOT_EXIST.format(stalkee.getMemberId()));
         }
 
-        Optional<Stalking> stalking = stalkingRepository.findByStalkerAndStalkee(stalkerFound.get(), stalkeeFound.get());
+        Optional<Stalking> stalking = stalkingRepository.findByStalkerAndStalkee(stalkerFound.get().getMemberId(), stalkeeFound.get().getMemberId());
         
         if (!stalking.isPresent()){
             throw new RuntimeException(ErrorMessage.CANNOT_UNSTALK_WHEN_NOT_STALKING.format(stalker.getMemberId()));
