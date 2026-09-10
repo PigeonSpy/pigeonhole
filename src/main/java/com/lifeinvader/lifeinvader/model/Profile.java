@@ -1,5 +1,6 @@
 package com.lifeinvader.lifeinvader.model;
 
+import java.util.Base64;
 import java.util.HashSet;
 import java.util.Set;
 
@@ -70,6 +71,14 @@ public class Profile {
         this.password = password;
     }
 
+    public String getProfilePictureBase64() {
+        Image img = getProfileImage();
+        if (img != null && img.getContent() != null){
+            return Base64.getEncoder().encodeToString(img.getContent());
+        }
+        return null;
+    }
+    
     public long getMemberId() {
         return memberId;
     }
