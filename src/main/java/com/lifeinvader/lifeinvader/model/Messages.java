@@ -34,19 +34,7 @@ public class Messages {
     @JoinColumn(name="member_id", nullable = false)
     private Profile profile;
 
-    public Messages(String message, Date time, Long likes, Profile profile){
-        this.message = message;
-        this.time = time;
-        this.likes = likes;
-        this.profile = profile;
-    }
-
-    public Messages(String message, Long likes, Profile profile){
-        this.message = message;
-        this.time = Date.valueOf(LocalDate.now());
-        this.likes = likes;
-        this.profile = profile;
-    }
+    public Messages(){}
 
     public Long getId() {
         return id;
