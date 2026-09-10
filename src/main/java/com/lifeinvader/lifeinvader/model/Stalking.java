@@ -20,4 +20,30 @@ public class Stalking {
     @ManyToOne
     @JoinColumn(name = "stalkee_id")
     Profile stalkee;
+
+    public long getId() {
+        return id;
+    }
+
+    public void setId(long id) {
+        this.id = id;
+    }
+
+    public Profile getStalker() {
+        return stalker;
+    }
+
+    public void setStalker(Profile stalker) {
+        this.stalker = stalker;
+    }
+
+    public Profile getStalkee() {
+        return stalkee;
+    }
+
+    public void setStalkee(Profile stalkee) {
+        this.stalkee = stalkee;
+    }
+
+    
 }
