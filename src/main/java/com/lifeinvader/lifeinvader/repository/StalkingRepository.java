@@ -1,6 +1,7 @@
 package com.lifeinvader.lifeinvader.repository;
 
 import java.util.List;
+import java.util.Optional;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
@@ -17,4 +18,7 @@ public interface StalkingRepository extends JpaRepository<Stalking, Long>{
 
     @Query("SELECT s.stalkee FROM Stalking WHERE s.stalker = :stalker")
     List<Profile> findStalkeesByStalker(@Param("stalker") Profile stalker);
+
+    @Query("SELECT s FROM Stalking WHERE s.stalker = :stalker AND s.stalkee = :stalkee")
+    Optional<Stalking> findByStalkerAndStalkee(Profile stalker, Profile stalkee);
 }
