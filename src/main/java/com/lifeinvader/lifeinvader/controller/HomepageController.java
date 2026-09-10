@@ -31,7 +31,7 @@ public class HomepageController {
         Optional<Profile> profile = profileService.getProfileById(id);
 
         if (profile.isPresent()){
-            model.addAttribute("profile", profile);
+            model.addAttribute("profile", profile.get());
         } else {
             model.addAttribute("errorMessage", "The requested profile does not exist!");
         }
