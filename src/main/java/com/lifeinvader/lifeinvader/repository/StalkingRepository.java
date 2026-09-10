@@ -13,12 +13,12 @@ import com.lifeinvader.lifeinvader.model.Stalking;
 
 @Repository
 public interface StalkingRepository extends JpaRepository<Stalking, Long>{
-    @Query("SELECT s.stalker FROM Stalking WHERE s.stalkee = :stalkee")
-    List<Profile> findStalkersByStalkee(@Param("stalkee") Profile stalkee);
+    @Query("SELECT s.stalker FROM Stalking s WHERE s.stalkee.id = :stalkeeId")
+    List<Profile> findStalkersByStalkee(@Param("stalkeeId") Long stalkeeId);
 
-    @Query("SELECT s.stalkee FROM Stalking WHERE s.stalker = :stalker")
-    List<Profile> findStalkeesByStalker(@Param("stalker") Profile stalker);
+    @Query("SELECT s.stalkee FROM Stalking s WHERE s.stalker.id = :stalkerId")
+    List<Profile> findStalkeesByStalker(@Param("stalkerId") Long stalkerId);
 
-    @Query("SELECT s FROM Stalking WHERE s.stalker = :stalker AND s.stalkee = :stalkee")
-    Optional<Stalking> findByStalkerAndStalkee(Profile stalker, Profile stalkee);
+    @Query("SELECT s FROM Stalking s WHERE s.stalker.id = :stalkerId AND s.stalkee.id = :stalkeeId")
+    Optional<Stalking> findByStalkerAndStalkee(@Param("stalkerId") Long stalker, @Param("stalkeeId") Long stalkee);
 }
