@@ -27,7 +27,7 @@ public class HomepageController {
     }
 
     @GetMapping("/profiles/{id}")
-    public String getProfile(@PathVariable Long id, Model model){
+    public String getProfile(@PathVariable("id") Long id, Model model){
         Optional<Profile> profile = profileService.getProfileById(id);
 
         if (profile.isPresent()){
