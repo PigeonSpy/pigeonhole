@@ -1,5 +1,8 @@
-# LifeInvader
-Attempt at a faithful recreation of the LifeInvader website seen in the GTA V game
+# PigeonHole (previously LifeInvader)
+Developing a fictional social media website meant to parody real-life social media in a satirical way. Meant to allow me to showcase and develop skills in Spring Boot and other languages.
+
+# Important information
+This used to be a project that was a fan recreation of LifeInvader that was in the works. Some files may follow the old name until I refactor them!
 
 # application.properties
 Please create an application.properties file under lifeinvader/src/resources and paste the contents of application.properties.example inside!
