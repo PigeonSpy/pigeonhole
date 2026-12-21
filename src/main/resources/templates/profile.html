@@ -1,116 +1,90 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
     <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width-device-width, initial-scale=1">
+        <meta name="theme-color" content="#111771">
+        <meta name="description" content="PigeonHole, a fictional social network">
+        <title>PigeonHole</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Barlow+Condensed:wght@500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&family=Special+Elite&display=swap" rel="stylesheet">
         <link rel="stylesheet" type="text/css" href="/css/mainstyle.css">
     </head>
     <body>
-        <div class="header">
-            <h1><strong>Life</strong>invader</h1>
-            <p>INFLATE YOURSELF ONLINE</p>
-        </div>
-        <div class="container">
-            <div class="leftside">
-                <div class="card">
-                    <div class="photo">
-                        <img th:if="${profile != null and profile.profilePictureBase64 != null}"
+        <header class="topbar">
+            <h1><strong>Pigeon</strong>hole</h1>
+            <p>Your own nest on the big wide net</p>
+        </header>
+
+        <main>
+            <section class="hero">
+                <img class = "avatar" th:if="${profile != null and profile.profilePictureBase64 != null}"
                         th:src="'data:image/png;base64,' + ${profile.profilePictureBase64}"
                         alt="Profile picture"/>
-                        <img th:if="${profile == null or profile.profilePictureBase64 == null}"
+                <img class="avatar" th:if="${profile == null or profile.profilePictureBase64 == null}"
                         th:src="@{/pictures/default.png}"
                         alt="Default Profile Picture"/>
-                        <p>Back to profile</p>
-                    </div>
-                    <h1 th:if="${profile != null}" th:text="${profile.getName()}"></h1>
-                    <div class="subcard">
-                        <div class="set-as-background-color stretch-across">
-                            <div th:if="${profile != null}" class="profile-details">
-                                <p>Occupation: [[${profile.getOccupation()}]]</p>
-                                <p>Relationship Status: Not available</p>
-                            </div>
-                            <div class="tiles">
-                                <div class="tile">
-                                    <img th:src="@{/pictures/default.png}">
-                                    <p>Photos</p>
-                                </div>
-                                <div class="tile">
-                                    <img th:src="@{/pictures/default.png}">
-                                    <p>Friends</p>
-                                </div>
-                                <div class="tile">
-                                    <img th:src="@{/pictures/default.png}">
-                                    <p>Stalking</p>
-                                </div>
-                            </div>
-                        </div>
+                <div>
+                    <h2 th:text="${profile != null} ? ${profile.getName()}: 'Unknown Bird'">Unknown bird</h2>
+                    <div class="chips" th:if="${profile != null}">
+                        <span>Occupation: [[${profile.getOccupation()}]]</span>
+                        <span>Relationship status: not available</span>
                     </div>
                 </div>
-                <div class="main">
-                    <div>
-                        <div class="left-list">
-                            <p class="set-font-main">Family:</p>
-                            <div class="list-profile nopadding">
-                                <img th:src="@{/pictures/default.png}">
-                                <p>This profile's family list is private!</p>
-                            </div>
-                            <div class="separator">
-                                <p>___________________________</p>
-                            </div>
-                        </div>
-                        <div class="left-list">
-                            <p class="set-font-main">Friends:</p>
-                            <div class="list-profile nopadding">
-                                <img th:src="@{/pictures/default.png}">
-                                <p>This profile's friends list is private!</p>
-                            </div>
-                            <div class="separator">
-                                <p>___________________________</p>
-                            </div>
-                        </div>
-                        <div class="left-list">
-                            <p class="set-font-main">Stalking:</p>
-                            <div class="list-profile nopadding">
-                                <img th:src="@{/pictures/default.png}">
-                                <p>This profile's stalkers are private!</p>
-                            </div>
-                            <div class="separator">
-                                <p>___________________________</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="messages">
-                        <p>Messages:</p>
-                        <div th:if="${profile != null}">
-                            <div th:each="msg: ${profile.getMessages()}">
-                                <div class="message">
-                                    <div class="descriptor">
-                                        <img th:src="@{/pictures/default.png}">
-                                        <div>
-                                            <p class="set-font-main" th:text="${msg.getProfile().getUsername()}"></p>
-                                            <p class="set-as-gray">Posted an update on [[${msg.getTime()}]]</p>
-                                        </div>
-                                    </div>
-                                    <p th:text="msg.getMessage()"></p>
+                <a class="button" th:href="@{/profile}">Back to profile</a>
+            </section>
+
+            <div class="layout">
+                <aside>
+                    <nav class="menu" aria-label="Profile sections">
+                        <span>Photos <small>Coming soon</small></span>
+                        <a href="#friends">Friends <b>▶</b></a>
+                        <a href="#birdwatching">Birdwatching <b>▶</b></a>
+                    </nav>
+                    <section class="panel">
+                        <h3>Family</h3>
+                        <p class="locked">This profile's family list is private!</p>
+                    </section>
+                    <section class="panel">
+                        <h3>Friends</h3>
+                        <p class="locked">This profile's friend list is private!</p>
+                    </section>
+                    <section class="panel">
+                        <h3>Birdwatching</h3>
+                        <p class="locked">This profile's birdwatchers are private!</p>
+                    </section>
+                </aside>
+
+                <section class="birdfeed">
+                    <h3>Messages</h3>
+                    <p class="panel" th:if="${profile == null or profile.getMessages().isEmpty()}">No chirps yet.</p>
+                    <th:block th:if="${profile != null}">
+                        <article class="panel" th:each="msg : ${profile.getMessages()}">
+                            <div class="descriptor">
+                                <img th:src="@{/pictures/default.png}" alt="">
+                                <div>
+                                    <h4 th:text="${msg.getProfile().getUsername()}"></h4>
+                                    <small>Posted an update on [[${msg.getTime()}]]</small>
                                 </div>
                             </div>
-                        </div>
-                    </div>
-                </div>
+                            <p th:text="${msg.getMessage()}"></p>
+                        </article>
+                    </th:block>
+                </section>
+
+                <aside class="ads">
+                    <h3>Sponsored adverts</h3>
+                    <div class="ad"><strong>ChipCoin</strong>Invest your life savings now!</div>
+                    <div class="ad"><strong>PrivaSEE</strong>Give us your data to keep safe.</div>
+                    <div class="ad"><strong>RentYourRAM</strong>Did you know your RAM stands idle for almost 65% of your day? Rent your PC to cryptominers and AI chatbots and make some quick buck on the side!</div>
+                    <div class="ad"><strong>Your ad here</strong>YOU! Yes YOU! YOU can have YOUR ad here!</div>
+                </aside>
             </div>
-            <div class="adspace">
-                <h1>Sponsored adverts:</h1>
-                <div class="ad">
-                </div>
-                <div class="ad">
-                </div>
-                <div class="ad">
-                </div>
-                <div class="ad">
-                </div>
-            </div>
-        </div>
+        </main>
+
         <footer>
-            <p>Author: PigeonSpy<br>
-            <p>Disclaimer: This website is a fan-made project and is not affiliated with, endorsed by, or sponsored by Rockstar Games. All trademarks, logos, and intellectual property related to "LifeInvader" and associated content are the property of Rockstar Games and Take-Two Interactive Software, Inc. This website is intended for non-commercial, educational, and entertainment purposes only.</p>
+            <p>Author: PigeonSpy (Pijus Lucinskas)</p>
         </footer>
     </body>
 </html>
